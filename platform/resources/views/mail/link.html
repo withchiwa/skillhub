@@ -1,0 +1,13 @@
+{#- Every email of ours carries one link. The mailables say what it is for. -#}
+{% extends "laravel::mail.message" %}
+{% import "laravel::mail.components" as mail %}
+
+{% block heading %}{{ heading }}{% endblock %}
+
+{% block intro %}{{ intro }}{% endblock %}
+
+{% block body %}
+{{ mail.button(action, url, hint="Sekali pakai · Berlaku " ~ minutes ~ " menit") }}
+{% endblock %}
+
+{% block note %}{{ note }}{% endblock %}

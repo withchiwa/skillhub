@@ -1,0 +1,1110 @@
+/* The rim of the desk and both paws follow the same 420 × 156 viewBox. */
+.auth-art {
+    display: block;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    pointer-events: none;
+}
+.auth-page {
+    --cover: var(--yellow);
+    --gutter: clamp(18px, 5.6*var(--vw), 32px);
+    --binding: 2.5px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.45;
+}
+.auth-page[data-desk='register'] {
+    --cover: #cfc3ff;
+}
+.auth-page[data-desk='keyring'] {
+    --cover: var(--writing);
+}
+.auth-page[data-desk='mail'] {
+    --cover: var(--data);
+}
+.auth-page[data-desk='done'] {
+    --cover: #b0e8cf;
+}
+.auth-page[data-desk='notice'] {
+    --cover: var(--business);
+}
+.auth-cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    background: var(--cover);
+    border-bottom: var(--binding);
+    transition: background 0.24s;
+}
+.auth-cover .brand {
+    gap: 5px;
+    min-height: 44px;
+    margin: calc(12px + env(safe-area-inset-top, 0px)) var(--gutter) 0;
+    font-size: 1.52rem;
+}
+.auth-cover .brand-mark {
+    width: 34px;
+}
+.auth-hello {
+    display: none;
+}
+.auth-desk {
+    position: relative;
+    width: min(95%, 460px, 45svh);
+    margin: clamp(8px, 1.8svh, 26px) auto 0;
+}
+.auth-paw {
+    transition: transform 0.16s;
+}
+.auth-covering {
+    transform: translateY(98px);
+    transition: transform 0.24s ease-in;
+}
+.auth-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: auth-blink 6s infinite;
+}
+:is(.auth-page, .account-security):has(.account-secret:focus-within input[type='password']) .auth-paw {
+    opacity: 0;
+    transform: translateY(-19px) scale(0.3);
+}
+:is(.auth-page, .account-security):has(.account-secret:focus-within input[type='password']) .auth-covering {
+    transform: none;
+    transition-timing-function: cubic-bezier(0.24, 0.78, 0.22, 1.14);
+}
+@keyframes auth-blink {
+    0%,
+    94%,
+    100% {
+        scale: 1;
+    }
+    96%,
+    97% {
+        scale: 1 0.07;
+    }
+}
+
+.auth-sheet {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+    padding: clamp(32px, 5svh, 54px) var(--gutter) calc(22px + env(safe-area-inset-bottom, 0px));
+}
+.account-content {
+    width: min(100%, 440px);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.account-content h1 {
+    outline: 0;
+    font-size: clamp(1.875rem, 9.6*var(--vw), 2.75rem);
+    line-height: 1.09;
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+}
+.account-description {
+    margin-top: 10px;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--muted);
+    text-wrap: pretty;
+}
+.account-description strong {
+    color: var(--ink);
+    font-weight: 650;
+}
+.account-content form {
+    margin-top: clamp(22px, 3.7svh, 34px);
+}
+.account-content fieldset,
+.account-password-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    padding: 0;
+    border: 0;
+    margin: 0;
+    min-width: 0;
+}
+.account-content button,
+.account-password-form button {
+    font: inherit;
+}
+:is(.auth-page, .account-password-form) :focus-visible:not(h1, input) {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+.account-secondary.account-secondary:focus-visible,
+.auth-google.auth-google:focus-visible {
+    outline-offset: -2px;
+}
+.account-label,
+.account-input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.account-label {
+    font-size: 0.96rem;
+    line-height: 1.35;
+    font-weight: 700;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+.account-label > span {
+    color: var(--muted);
+    font-size: 0.89rem;
+    font-weight: 450;
+}
+.account-content .account-link {
+    color: var(--ink);
+    font-size: 0.93rem;
+    font-weight: 700;
+    min-height: 44px;
+}
+.account-content .account-label .account-link,
+.account-password-form .account-link {
+    margin-block: -12px;
+    min-height: 44px;
+    font-size: 0.895rem;
+    font-weight: 650;
+    display: inline-flex;
+    align-items: center;
+}
+.account-link,
+.account-switch a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+}
+.account-input {
+    position: relative;
+    gap: 0;
+    background: white;
+    border: 1.5px solid #77736d;
+    border-radius: 15px;
+    transition:
+        box-shadow 0.16s,
+        border-color 0.16s;
+}
+.account-input:has(input:focus-visible) {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 1.5px var(--ink);
+}
+.account-input input {
+    appearance: none;
+    border: 0;
+    outline: none;
+    width: 100%;
+    min-width: 0;
+    min-height: 54px;
+    background: none;
+    border-radius: inherit;
+    padding: 12px 16px;
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.4;
+}
+.account-input input::placeholder {
+    color: #74716c;
+    opacity: 1;
+}
+.account-input:has([aria-invalid='true']) {
+    border-color: var(--red);
+    box-shadow: 0 0 0 1px var(--red);
+}
+.account-input:has([aria-invalid='true']:focus-visible) {
+    border-color: var(--red);
+    box-shadow: 0 0 0 1.5px var(--red);
+}
+.account-secret input {
+    padding-right: 2px;
+}
+.campus-field {
+    position: relative;
+    scroll-margin-top: 16px;
+}
+.campus-mark {
+    flex: none;
+    margin-right: 16px;
+    pointer-events: none;
+}
+.account-input:has(+ .campus-options) svg {
+    rotate: 180deg;
+}
+.campus-options {
+    position: absolute;
+    inset: calc(100% + 7px) 0 auto;
+    z-index: 6;
+    max-height: min(278px, 42vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: white;
+    border: 1.5px solid var(--ink);
+    border-radius: 15px;
+    box-shadow: 0 14px 30px #1b1a1924;
+    animation: campus-open 0.17s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+.campus-options ul {
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+}
+.campus-options li {
+    padding: 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.97rem;
+    font-weight: 650;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+.campus-options li:hover {
+    background: var(--fog);
+}
+.campus-options li[data-active='true'],
+.campus-options li[aria-selected='true'] {
+    background: var(--cover);
+}
+.campus-options p {
+    padding: 16px;
+    color: var(--muted);
+    font-size: 0.93rem;
+    line-height: 1.5;
+}
+@keyframes campus-open {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+.account-input .account-eye {
+    display: grid;
+    place-items: center;
+    margin-right: 5px;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 50%;
+}
+.account-input .account-eye:focus-visible {
+    outline-offset: -3px;
+}
+.account-input .account-eye:active {
+    background: var(--fog);
+}
+.account-error,
+.account-alert {
+    color: var(--red);
+    font-size: 0.91rem;
+    font-weight: 550;
+    line-height: 1.45;
+}
+.account-error {
+    margin-top: 7px;
+}
+.account-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 15px;
+    background: #fff0e5;
+    border-radius: 14px;
+}
+.account-alert svg {
+    margin-top: 1px;
+}
+.account-alert.is-success {
+    color: #185c42;
+    background: var(--mint);
+}
+.account-alert.is-info {
+    color: #5b4612;
+    background: var(--butter);
+}
+.account-primary,
+.account-secondary,
+.auth-google {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 11px;
+    min-height: 56px;
+    padding: 12px 16px;
+    color: white;
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    text-align: center;
+    transition:
+        scale 0.16s,
+        background 0.16s,
+        box-shadow 0.16s;
+}
+.account-primary {
+    margin-top: 6px;
+}
+:is(.account-content, .account-password-form) :is(.account-primary, .account-secondary, .auth-google) {
+    font-weight: 700;
+    font-size: 1.035rem;
+    line-height: 1.35;
+}
+.account-secondary,
+.auth-google {
+    background: transparent;
+    color: var(--ink);
+    min-height: 53px;
+}
+:is(.account-primary, .account-secondary, .auth-google):active {
+    scale: 0.975;
+}
+.account-primary:hover {
+    color: white;
+}
+.account-primary[aria-busy='true'],
+.account-secondary:disabled {
+    opacity: 1;
+}
+/* While a request runs, the button fills from left to right behind its label. */
+.account-primary,
+.account-secondary {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+:is(.account-primary, .account-secondary)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #514d48;
+    border-bottom: 4px solid var(--cover, var(--yellow));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.22s ease-out;
+}
+.account-secondary::before {
+    background: var(--butter);
+    border-color: var(--ink);
+}
+:is(.account-primary, .account-secondary)[aria-busy='true']::before {
+    transform: scaleX(0.92);
+    transition: transform 7s cubic-bezier(0.08, 0.72, 0.18, 1);
+}
+.account-secondary:disabled {
+    background: var(--fog);
+    color: var(--muted);
+    border-color: var(--line);
+}
+/* One card for each way to use the account. */
+.role-cards {
+    display: grid;
+    gap: 14px;
+}
+.role-cards > button {
+    --tint: #cfc3ff;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    align-items: center;
+    min-height: 98px;
+    padding: 0;
+    overflow: hidden;
+    color: var(--ink);
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 20px;
+    text-align: left;
+    transition:
+        translate 0.14s,
+        box-shadow 0.14s,
+        opacity 0.2s;
+}
+.role-cards > [data-role='mentor'] {
+    --tint: var(--data);
+}
+.role-cards > [data-role='admin'] {
+    --tint: var(--writing);
+}
+.role-cards .art {
+    align-self: stretch;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: 11px 13px;
+    overflow: hidden;
+    background: var(--tint);
+    border-right: 2px solid var(--ink);
+}
+.role-cards span {
+    padding: 14px 18px;
+    font-size: 0.97rem;
+    line-height: 1.35;
+    color: #3f3c37;
+}
+.role-cards strong {
+    display: block;
+    margin-bottom: 3px;
+    font: 800 1.3rem/1.15 var(--font-heading);
+    letter-spacing: -0.035em;
+    color: var(--ink);
+}
+.role-cards > button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--tint) 45%, #fff);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+.role-cards > [aria-busy='true']::before {
+    transform: scaleX(0.94);
+    transition: transform 7s cubic-bezier(0.08, 0.72, 0.18, 1);
+}
+.role-cards > :disabled:not([aria-busy='true']) {
+    opacity: 0.45;
+}
+@media (hover: hover) {
+    .role-cards > button:enabled:hover {
+        translate: 0 -3px;
+        box-shadow: 0 5px 0 var(--ink);
+    }
+}
+.account-methods {
+    display: grid;
+    gap: 14px;
+}
+.account-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--muted);
+    font-size: 0.91rem;
+}
+.account-divider::before,
+.account-divider::after {
+    content: '';
+    flex: 1;
+    border-top: 1px solid #c6c3bb;
+}
+.account-switch,
+.account-content .account-back {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    min-height: 44px;
+    margin: 20px auto 0;
+    column-gap: 6px;
+    font-size: 0.975rem;
+}
+.account-switch > button {
+    padding: 0;
+    border: 0;
+    background: none;
+}
+.account-switch :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 750;
+    text-decoration: none;
+    position: relative;
+    isolation: isolate;
+}
+.account-switch :is(a, button)::before {
+    content: '';
+    position: absolute;
+    inset: auto -3px calc(50% - 0.69em);
+    z-index: -1;
+    height: 0.54em;
+    background: var(--yellow);
+    rotate: -1.7deg;
+    clip-path: polygon(2% 8%, 98% 0, 100% 100%, 0 91%);
+}
+.account-steps {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 10px;
+    margin: -10px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.89rem;
+    font-weight: 650;
+}
+.account-steps > * {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+    white-space: nowrap;
+    border-bottom: 3px solid var(--line);
+    color: var(--muted);
+    padding-bottom: 4px;
+}
+.account-steps i,
+.account-rules svg {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-style: normal;
+    background: var(--fog);
+}
+@media (max-width: 359px) {
+    .account-steps {
+        gap: 6px;
+        font-size: 0.81rem;
+    }
+    .account-steps i {
+        width: 20px;
+        height: 20px;
+        font-size: 0.75rem;
+    }
+}
+.account-steps [data-done='true'],
+.account-steps [aria-current] {
+    border-color: var(--ink);
+    color: var(--ink);
+}
+.account-steps [aria-current] i {
+    background: var(--cover);
+    color: var(--ink);
+}
+.account-steps [data-done='true'] i {
+    background: var(--mint);
+    color: var(--green);
+}
+.account-rules {
+    margin-top: -11px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+.account-rules span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.account-rules svg {
+    width: 17px;
+    height: 17px;
+    padding: 2px;
+    stroke-width: 3;
+}
+.account-rules i {
+    width: 14px;
+    height: 14px;
+    margin-inline: 1.5px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+}
+.account-rules [data-valid='true'] {
+    color: var(--green);
+}
+.account-rules [data-valid='true'] svg {
+    background: var(--mint);
+}
+.account-content form > .account-secondary {
+    width: 100%;
+    margin-top: 20px;
+}
+.account-instructions {
+    padding: 18px;
+    background: var(--butter);
+    border-radius: 0 16px 16px;
+    font-size: 0.96rem;
+}
+.account-instructions p + p {
+    margin-top: 10px;
+}
+.confirm-removal {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 0.95rem;
+}
+.confirm-removal input:checked {
+    background: var(--red);
+    border-color: var(--red);
+}
+.auth-page[data-view='review'] .account-primary {
+    background: var(--red);
+    border-color: var(--red);
+}
+.auth-captcha {
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+.auth-captcha a,
+.auth-links button {
+    text-decoration: underline;
+}
+.auth-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+/* Google allows hiding its badge as long as the notice under it stays. The puzzle opens in a layer of its own. */
+.auth-captcha-widget {
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+}
+
+@media (hover: hover) {
+    .account-primary:enabled:hover,
+    a.account-primary:hover {
+        box-shadow: 0 4px 0 var(--cover, var(--yellow));
+        background: #32302e;
+    }
+    .account-secondary:enabled:hover,
+    .auth-google:hover,
+    .account-eye:hover {
+        background: var(--butter);
+    }
+    .account-link:hover {
+        text-decoration-thickness: 2.5px;
+    }
+}
+@media (min-height: 736px) and (max-height: 900px) {
+    .auth-page[data-view='login']:has(.auth-google, .account-alert.is-info, .account-alert.is-success) .auth-desk {
+        margin-top: 6px;
+        width: min(88%, 38svh);
+    }
+    .auth-page[data-view='login']:has(.auth-google, .account-alert.is-info, .account-alert.is-success) .auth-sheet {
+        padding-block: 30px calc(15px + env(safe-area-inset-bottom, 0px));
+    }
+    .auth-page[data-view='login']:has(.auth-google, .account-alert.is-info, .account-alert.is-success) .account-switch {
+        margin-top: 12px;
+    }
+}
+@media (max-height: 735px) {
+    .auth-cover .brand {
+        margin-top: 6px;
+        font-size: 1.35rem;
+    }
+    .auth-cover .brand-mark {
+        width: 30px;
+    }
+    .auth-desk {
+        margin-top: 2px;
+        width: min(90%, 37svh);
+    }
+    .auth-sheet {
+        padding-block: 26px calc(14px + env(safe-area-inset-bottom, 0px));
+    }
+    .account-content h1 {
+        font-size: clamp(1.8rem, 9*var(--vw), 2.5rem);
+    }
+    .account-description {
+        margin-top: 6px;
+    }
+    .account-content form {
+        margin-top: 20px;
+    }
+    .account-content fieldset {
+        gap: 15px;
+    }
+    .account-content .account-input input {
+        min-height: 48px;
+    }
+    .account-primary,
+    .account-secondary,
+    .auth-google {
+        min-height: 50px;
+    }
+    .account-methods {
+        gap: 11px;
+    }
+    .account-switch,
+    .account-content .account-back {
+        margin-top: 12px;
+    }
+}
+@media (max-height: 610px) {
+    .auth-cover .brand {
+        margin-top: 2px;
+    }
+    .auth-desk {
+        margin-top: -4px;
+        width: min(83%, 32svh);
+    }
+    .auth-sheet {
+        padding-top: 21px;
+    }
+    .account-content form {
+        margin-top: 16px;
+    }
+    .account-content fieldset {
+        gap: 13px;
+    }
+    .account-label {
+        margin-bottom: 6px;
+    }
+    .account-content .account-input input {
+        min-height: 45px;
+    }
+    .account-steps > * {
+        min-height: 44px;
+    }
+}
+
+.profile-summary > .row {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.account-shortcuts {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+.account-shortcuts {
+    width: 100%;
+}
+.account-shortcuts a {
+    flex: 1 1 auto;
+    min-height: 46px;
+}
+.account-security:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 5px;
+}
+.account-security {
+    --cover: var(--writing);
+    border: 2px solid var(--ink);
+    border-radius: 22px;
+    background: var(--paper);
+    box-shadow: 0 3px 0 var(--ink);
+    overflow: hidden;
+    container-type: inline-size;
+}
+.security-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    background: var(--cover);
+    border-bottom: 2px solid var(--ink);
+    padding: 0 16px 0 6%;
+}
+.security-heading h2 {
+    font-weight: 800;
+    padding-block: 22px;
+    font-size: 1.42rem;
+    line-height: 1.1;
+}
+.security-heading .auth-art {
+    width: 52%;
+    max-width: 234px;
+}
+.account-password-form {
+    padding: 28px 6% 22px;
+    gap: 18px;
+    overflow-wrap: anywhere;
+}
+.account-password-form h3 {
+    margin-bottom: -10px;
+}
+.account-password-form .account-input input {
+    min-height: 49px;
+}
+.password-note {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+@container (width < 23rem) {
+    .account-password-form .account-label {
+        gap: 5px;
+    }
+    .account-password-form .account-link {
+        font-size: 0.85rem;
+        margin-block: -6px;
+    }
+}
+
+.account-boot {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 18px;
+    padding: 32px var(--gutter, 20px);
+    text-align: center;
+}
+.account-boot-desk {
+    width: min(100%, 320px);
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 6px;
+}
+.account-boot h1 {
+    font-size: 1.6rem;
+}
+.account-boot button {
+    font-weight: 700;
+    padding-inline: 32px;
+    margin: 0;
+}
+.account-boot .account-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+}
+.account-exit {
+    display: grid;
+    gap: 22px;
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.account-exit-art {
+    background: var(--yellow);
+    border-radius: 20px 20px 0 0;
+    border-bottom: 2px solid var(--ink);
+}
+.account-exit-art .auth-art {
+    width: min(95%, 26svh, 315px);
+    margin: auto;
+    padding-top: 14px;
+}
+.account-exit-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.account-exit-actions button {
+    flex: 1 1 auto;
+    min-height: 50px;
+    margin: 0;
+    font-weight: 700;
+}
+.account-menu-profile > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+@media (max-height: 540px) {
+    .account-exit-art {
+        display: none;
+    }
+}
+
+/* The first screen after sign-in: an outline of the page that is about to open. */
+:is(.boot-outline, .outline) i,
+.boot-avatar {
+    display: block;
+    background: var(--line);
+    animation: boot-breathe 1.7s ease-in-out infinite alternate;
+}
+:is(.boot-outline, .outline) .boot-line {
+    height: 14px;
+    width: 100%;
+    border-radius: 7px;
+}
+.boot-outline .boot-title {
+    height: 32px;
+    width: min(250px, 58%);
+    border-radius: 11px;
+}
+.boot-outline .boot-date {
+    width: min(170px, 26%);
+}
+.boot-outline .boot-heading {
+    height: 24px;
+    width: min(270px, 64%);
+    margin: 14px 0 24px;
+    border-radius: 9px;
+}
+:is(.boot-outline, .outline) .boot-short {
+    width: 52%;
+}
+:is(.boot-outline, .outline) .boot-half {
+    width: 74%;
+}
+.boot-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+}
+.boot-outline .boot-button {
+    width: 158px;
+    height: 44px;
+    border-radius: 14px;
+}
+.outline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+.outline > div {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+}
+.outline > div > div {
+    display: grid;
+    gap: 12px;
+    padding: 18px;
+}
+.outline .outline-art {
+    height: 120px;
+}
+.outline-rows {
+    grid-template-columns: minmax(0, 1fr);
+}
+.outline-rows .outline-art {
+    display: none;
+}
+@keyframes boot-breathe {
+    to {
+        opacity: 0.5;
+    }
+}
+
+/* Moving between account screens. Shared parts glide to their new place, the rest hands over in sequence. */
+html[data-morph] .auth-cover {
+    view-transition-name: auth-cover;
+}
+html[data-morph] .auth-cover .brand {
+    view-transition-name: auth-brand;
+}
+html[data-morph] .auth-desk {
+    view-transition-name: auth-desk;
+}
+html[data-morph] .account-content h1 {
+    view-transition-name: auth-title;
+}
+html[data-morph] .account-description {
+    view-transition-name: auth-description;
+}
+html[data-morph] .account-steps {
+    view-transition-name: auth-steps;
+}
+html[data-morph] .account-field:has([name='name']) {
+    view-transition-name: auth-name;
+}
+html[data-morph] .account-field:has([name='email']) {
+    view-transition-name: auth-email;
+}
+html[data-morph] .account-field:has([name='university']) {
+    view-transition-name: auth-university;
+}
+html[data-morph] .account-field:has([name='password']) {
+    view-transition-name: auth-password;
+}
+html[data-morph] .account-field:has([name='confirmation']) {
+    view-transition-name: auth-confirmation;
+}
+html[data-morph] .account-content .account-primary {
+    view-transition-name: auth-submit;
+}
+html[data-morph] .account-methods {
+    view-transition-name: auth-methods;
+}
+html[data-morph] .role-cards {
+    view-transition-name: auth-roles;
+}
+html[data-morph] .account-switch {
+    view-transition-name: auth-switch;
+}
+html[data-morph]::view-transition {
+    pointer-events: none;
+}
+html[data-morph]::view-transition-group(*) {
+    animation-duration: 0.42s;
+    animation-timing-function: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+html[data-morph]::view-transition-old(*),
+html[data-morph]::view-transition-new(*) {
+    animation-duration: 0.26s;
+    animation-timing-function: ease;
+}
+html[data-morph]::view-transition-old(auth-cover),
+html[data-morph]::view-transition-new(auth-cover) {
+    height: 100%;
+}
+html[data-morph]::view-transition-old(*):only-child {
+    animation: auth-leave 0.15s ease-in both;
+}
+html[data-morph]::view-transition-new(*):only-child {
+    animation: auth-enter 0.3s 0.1s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+/* Two half-transparent copies can drift apart on a busy phone and flash the page behind them.
+   Solid parts therefore keep the old copy until the new one covers it. */
+html[data-morph]::view-transition-old(auth-brand) {
+    animation: none;
+    opacity: 0;
+}
+html[data-morph]::view-transition-new(auth-brand) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+html[data-morph]::view-transition-old(auth-cover) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+html[data-morph]::view-transition-new(auth-cover) {
+    animation: auth-cover-over 0.3s ease both;
+    mix-blend-mode: normal;
+}
+html[data-morph]::view-transition-old(auth-desk),
+html[data-morph]::view-transition-old(auth-email):not(:only-child),
+html[data-morph]::view-transition-old(auth-password):not(:only-child),
+html[data-morph]::view-transition-old(auth-submit):not(:only-child) {
+    animation: auth-hold 0.34s ease both;
+    mix-blend-mode: normal;
+}
+html[data-morph]::view-transition-new(auth-desk),
+html[data-morph]::view-transition-new(auth-email):not(:only-child),
+html[data-morph]::view-transition-new(auth-password):not(:only-child),
+html[data-morph]::view-transition-new(auth-submit):not(:only-child) {
+    animation: auth-cover-over 0.17s ease both;
+    mix-blend-mode: normal;
+}
+@keyframes auth-cover-over {
+    from {
+        opacity: 0;
+    }
+}
+@keyframes auth-hold {
+    0%,
+    60% {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+@keyframes auth-leave {
+    to {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+}
+@keyframes auth-enter {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}

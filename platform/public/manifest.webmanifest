@@ -1,0 +1,17 @@
+{
+    "name": "SkillHub — Ruang untuk bertumbuh",
+    "short_name": "SkillHub",
+    "description": "Belajar, temukan mentor, dan bangun portofoliomu.",
+    "start_url": "/beranda",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#fffefa",
+    "theme_color": "#fffefa",
+    "lang": "id",
+    "orientation": "any",
+    "icons": [
+        { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+        { "src": "/icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ]
+}

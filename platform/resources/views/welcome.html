@@ -1,0 +1,181 @@
+{% macro join(signed_in) -%}
+<a class="cta" href="{{ "/beranda" if signed_in else "/daftar" }}">{{ "Buka beranda" if signed_in else "Daftar" }}</a>
+{%- endmacro %}<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ name }}: aplikasi belajar skill untuk mahasiswa</title>
+<meta name="description" content="Ikuti kelas, tanya mentor, tukar skill dengan teman, dan kumpulkan karyamu jadi portofolio.">
+<meta name="theme-color" content="#ffdb60">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="{{ name }}: aplikasi belajar skill untuk mahasiswa">
+<meta property="og:description" content="Ikuti kelas, tanya mentor, tukar skill dengan teman, dan kumpulkan karyamu jadi portofolio.">
+<meta property="og:url" content="{{ home }}">
+<meta property="og:image" content="{{ home }}images/landing-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{{ home }}">
+<link rel="icon" href="/icon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+{{ vite("resources/css/welcome.css", "resources/js/welcome.ts") }}
+</head>
+<body class="landing">
+<a class="skip-link" href="#isi">Langsung ke isi</a>
+<header class="top">
+    <a class="brand" href="/" aria-label="{{ name }}, halaman depan"><img class="brand-mark" src="/figma/mark.svg" width="48" height="44" alt=""><span>{{ name }}<sup>+</sup></span></a>
+    {% if signed_in %}<a class="login" href="/beranda">Beranda</a>{% else %}<a class="login" href="/masuk">Masuk</a>{% endif %}
+</header>
+
+<main id="isi">
+    <section class="hero" data-spot="{{ name }}">
+        <div class="pitch">
+            <h1>Belajar <span class="sr-only">skill baru</span><span class="word" data-word aria-hidden="true"><b>skill baru</b></span> bareng teman kampus</h1>
+            <p>{{ name }} adalah aplikasi belajar untuk mahasiswa. Ada kelas, mentor, workshop, dan teman untuk bertukar skill.</p>
+            {{ join(signed_in) }}
+        </div>
+        <div class="cat" data-cat><img src="/figma/studio.svg" width="580" height="300" alt="Kucing hitam memakai headphone, belajar di depan laptop"></div>
+    </section>
+
+    <section class="tour" data-tour data-spot="Fitur" aria-labelledby="judul-tur">
+        <div class="intro">
+            <h2 id="judul-tur">
+                <span class="for-wide">Dari materi pertama sampai karya pertama</span>
+                <span class="for-phone">Dari belajar<br><em>jadi karya.</em></span>
+            </h2>
+            <svg class="for-phone" viewBox="0 0 144 104" aria-hidden="true"><use href="/images/tur/kampus.svg#pesawat"/></svg>
+            <p class="for-wide">Begini tampilan {{ name }} yang akan kamu pakai. Nama dan jadwalnya contoh.</p>
+        </div>
+        <div class="stage" data-stage>
+            <div class="steps" data-steps hidden role="group" aria-label="Pilih fitur">
+                <button type="button" id="tab-kelas" aria-controls="fitur-kelas" aria-current="step">
+                    <svg class="for-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5V19Q8 17 12 20 16 17 22 19V5Q16 3 12 6V20"/></svg>
+                    Kelas
+                </button>
+                <button type="button" id="tab-mentor" aria-controls="fitur-mentor">
+                    <svg class="for-phone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20Q2 15 9 15T16 20M16 4.5a4 4 0 0 1 0 7.5M18 15q4 1 4 5"/></svg>
+                    Mentor
+                </button>
+                <button type="button" id="tab-tukar" aria-controls="fitur-tukar">
+                    <svg class="for-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7H21L17 3M21 17H3L7 21"/></svg>
+                    Tukar skill
+                </button>
+                <button type="button" id="tab-workshop" aria-controls="fitur-workshop">
+                    <svg class="for-phone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10H21M8 3V7M16 3V7M8 14H9M12 14H13M16 14H17M8 17H9M12 17H13"/></svg>
+                    Workshop
+                </button>
+                <button type="button" id="tab-karya" aria-controls="fitur-karya">
+                    <svg class="for-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18V6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18ZM2 11H22"/></svg>
+                    Karya
+                </button>
+                <i></i>
+            </div>
+            <div class="copies">
+                <div class="copy on" id="fitur-kelas">
+                    <svg class="for-phone" viewBox="0 0 320 200" aria-hidden="true"><use href="/images/tur/kampus.svg#kelas"/></svg>
+                    <h3><span class="for-wide">Belajar pendek, lanjut kapan saja</span><span class="for-phone">Belajar di sela kuliah</span></h3>
+                    <p>Tandai materi yang sudah selesai. Progresmu tersimpan, jadi besok tinggal lanjut.</p>
+                    {% include "welcome.kelas" %}
+                </div>
+                <div class="copy" id="fitur-mentor">
+                    <svg class="for-phone" viewBox="0 0 320 200" aria-hidden="true"><use href="/images/tur/kampus.svg#mentor"/></svg>
+                    <h3><span class="for-wide">Bingung? Ngobrol dengan mentor</span><span class="for-phone">Tanya mentor sebaya</span></h3>
+                    <p><span class="for-wide">Pilih jam yang dibuka mentor dan ceritakan kebutuhanmu. Sesi aktif setelah dikonfirmasi.</span><span class="for-phone">Pilih jadwal dan ceritakan kendalamu. Mentor akan mengonfirmasi permintaanmu.</span></p>
+                    {% include "welcome.mentor" %}
+                </div>
+                <div class="copy" id="fitur-tukar">
+                    <svg class="for-phone" viewBox="0 0 320 200" aria-hidden="true"><use href="/images/tur/kampus.svg#tukar"/></svg>
+                    <h3><span class="for-wide">Ajarkan yang kamu bisa, pelajari yang belum</span><span class="for-phone">Saling berbagi skill</span></h3>
+                    <p><span class="for-wide">Cari teman yang skillnya kamu butuhkan, lalu ajak bertukar.</span><span class="for-phone">Kamu mengajari teman membuat poster. Sebagai gantinya, dia mengajarimu mengedit video.</span></p>
+                    {% include "welcome.tukar" %}
+                </div>
+                <div class="copy" id="fitur-workshop">
+                    <svg class="for-phone" viewBox="0 0 320 200" aria-hidden="true"><use href="/images/tur/kampus.svg#workshop"/></svg>
+                    <h3><span class="for-wide">Ikut workshop, praktik bareng teman baru</span><span class="for-phone">Praktik di workshop</span></h3>
+                    <p><span class="for-wide">Jadwal, tempat, dan sisa kursinya terlihat sebelum kamu mendaftar.</span><span class="for-phone">Mau belajar foto produk pakai HP? Cek jadwal, lokasi, dan sisa kursi sebelum mendaftar.</span></p>
+                    {% include "welcome.workshop" %}
+                </div>
+                <div class="copy" id="fitur-karya">
+                    <svg class="for-phone" viewBox="0 0 320 200" aria-hidden="true"><use href="/images/tur/kampus.svg#karya"/></svg>
+                    <h3><span class="for-wide">Pajang karya yang sudah dinilai</span><span class="for-phone">Susun portofoliomu</span></h3>
+                    <p>Mentor memberi nilai dan masukan. <span class="for-wide">Kamu yang memilih karya mana yang tampil di portofolio.</span><span class="for-phone">Kamu tentukan karya yang tampil di portofolio.</span></p>
+                    {% include "welcome.karya" %}
+                </div>
+                <div class="tour-actions for-phone">
+                    <button type="button" data-preview aria-haspopup="dialog">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 19 12 8 19Z" fill="currentColor"/></svg>
+                        Coba demo
+                    </button>
+                    <button type="button" data-prev aria-label="Fitur sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5 4 12 11 19"/></svg></button>
+                    <button type="button" data-next aria-label="Fitur berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5 20 12 13 19"/></svg></button>
+                    <span class="sr-only" data-feature-name aria-live="polite"></span>
+                </div>
+            </div>
+            <div class="panel" data-panel role="img" aria-label="Contoh tampilan aplikasi {{ name }} di HP">
+                <div class="phone" data-phone>
+                    <img class="bar" src="/images/tur/top.webp" width="390" height="68" alt="" loading="lazy">
+                    <div class="screens">
+                        <div class="screen on" data-button="195,1009"><img src="/images/tur/kelas-a.webp" alt="" loading="lazy" width="780" height="2284"><img src="/images/tur/kelas-b.webp" alt="" loading="lazy" width="780" height="2336"></div>
+                        <div class="screen" data-button="195,671"><img src="/images/tur/mentor-a.webp" alt="" loading="lazy" width="780" height="1552"><img src="/images/tur/mentor-b.webp" alt="" loading="lazy" width="780" height="1114"></div>
+                        <div class="screen" data-button="195,532"><img src="/images/tur/tukar-a.webp" alt="" loading="lazy" width="780" height="1992"><img src="/images/tur/tukar-b.webp" alt="" loading="lazy" width="780" height="1011"></div>
+                        <div class="screen" data-button="195,1488"><img src="/images/tur/workshop-a.webp" alt="" loading="lazy" width="780" height="3112"><img src="/images/tur/workshop-b.webp" alt="" loading="lazy" width="780" height="3557"></div>
+                        <div class="screen" data-button="212,916"><img src="/images/tur/karya-a.webp" alt="" loading="lazy" width="780" height="1959"><img src="/images/tur/karya-b.webp" alt="" loading="lazy" width="780" height="1959"></div>
+                    </div>
+                    <i class="tap" data-tap></i>
+                </div>
+                <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Satu langkah lagi selesai. Progresmu sudah tersimpan.</p>
+                <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Permintaan mentoring terkirim. Tunggu konfirmasi mentor.</p>
+                <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Permintaan pertukaran terkirim. Pantau konfirmasinya di sini.</p>
+                <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Kamu sudah terdaftar. Sampai bertemu di workshop!</p>
+                <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Karya sudah tampil di portofolio publikmu.</p>
+            </div>
+        </div>
+        <dialog class="demo" aria-labelledby="judul-demo" aria-describedby="info-demo">
+            <div class="demo-heading">
+                <div>
+                    <h3 id="judul-demo"></h3>
+                    <p id="info-demo">Perubahan di sini tidak disimpan.</p>
+                </div>
+                <form method="dialog">
+                    <button aria-label="Tutup simulasi" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button>
+                </form>
+            </div>
+            <div class="demo-view"></div>
+            <p class="demo-result" role="status"></p>
+            <div class="demo-controls">
+                <button type="button" data-retry>Ulangi</button>
+                <button type="button" data-try></button>
+            </div>
+        </dialog>
+    </section>
+
+    <section class="ask" data-spot="Tanya jawab" aria-labelledby="judul-tanya">
+        <h2 id="judul-tanya">Yang sering <span>ditanya</span><svg class="for-phone" viewBox="0 0 144 112" aria-hidden="true"><use href="/images/tur/kampus.svg#tanya"/></svg></h2>
+        <details><summary>Siapa yang bisa mendaftar?</summary><p>Mahasiswa bisa langsung membuat akun dengan email. Peran mentor diberikan oleh admin.</p></details>
+        <details><summary>Harus sudah punya skill?</summary><p>Tidak. Mulai dari kelas untuk pemula, lalu tawarkan skillmu saat sudah siap.</p></details>
+        <details><summary>Karyaku langsung terlihat orang?</summary><p>Tidak. Portofolio baru terbuka setelah kamu mengaktifkannya, dan isinya hanya karya pilihanmu.</p></details>
+        <details><summary>Bisa dipakai di HP?</summary><p>Bisa, langsung dari browser. Di Android, {{ name }} juga bisa dipasang ke layar utama.</p></details>
+    </section>
+
+    <section class="end" data-end aria-labelledby="judul-mulai">
+        <h2 id="judul-mulai"><span class="for-wide">Mau mulai dari skill apa?</span><span class="for-phone">Siap belajar<br><em>bareng?</em></span></h2>
+        <a class="cta" href="{% if signed_in %}/beranda{% else %}/daftar{% endif %}">
+            {% if signed_in %}Buka beranda{% else %}<span>Daftar<span class="for-phone"> sekarang</span></span>{% endif %}
+            <svg class="for-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M13 5 20 12 13 19"/></svg>
+        </a>
+        <img class="for-wide" src="/figma/mark.svg" width="48" height="44" alt="">
+        <svg class="for-phone cat-wave" viewBox="0 0 390 218" aria-hidden="true">
+            <use href="/images/tur/kampus.svg#salam"/>
+            <use class="paw" href="/images/tur/kampus.svg#lambaian"/>
+        </svg>
+    </section>
+</main>
+
+<footer class="foot"><nav aria-label="Tautan bawah"><a href="/jelajah">Kelas</a><a href="/mentor">Mentor</a><a href="/tukar-skill">Tukar skill</a><a href="/workshop">Workshop</a>{% if not signed_in %}<a href="/masuk">Masuk</a>{% endif %}</nav></footer>
+
+<div class="dock" data-dock inert><a href="#isi" aria-label="Kembali ke atas"><img src="/figma/mark.svg" width="48" height="44" alt=""></a><span data-here>Kelas</span>{{ join(signed_in) }}</div>
+</body>
+</html>

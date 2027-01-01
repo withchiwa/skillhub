@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id" data-scroll-behavior="smooth">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#fffefa">
+        <meta name="description" content="Belajar keterampilan, temukan mentor, ikuti workshop, dan wujudkan portofoliomu bersama SkillHub.">
+        <meta name="application-name" content="SkillHub">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="default">
+        <meta name="apple-mobile-web-app-title" content="SkillHub">
+        <link rel="icon" href="/icon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/icons/icon-192.png">
+        <link rel="manifest" href="/manifest.webmanifest">
+        {{ vite_react_refresh() }}
+        {{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}
+        {{ inertia_head }}
+    </head>
+    <body>
+        {{ inertia }}
+    </body>
+</html>

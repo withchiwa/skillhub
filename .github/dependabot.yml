@@ -1,0 +1,39 @@
+version: 2
+updates:
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: monthly
+      cooldown:
+          default-days: 5
+      groups:
+          github-actions:
+              patterns: ['*']
+
+    - package-ecosystem: cargo
+      directory: /platform
+      schedule:
+          interval: monthly
+      cooldown:
+          default-days: 5
+      # Anything more than a patch may need changes to the code, so that is done by hand.
+      ignore:
+          - dependency-name: '*'
+            update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      groups:
+          server:
+              patterns: ['*']
+
+    - package-ecosystem: npm
+      directory: /platform
+      schedule:
+          interval: monthly
+      cooldown:
+          default-days: 5
+      # Anything more than a patch may need changes to the code, so that is done by hand.
+      ignore:
+          - dependency-name: '*'
+            update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      groups:
+          website:
+              patterns: ['*']

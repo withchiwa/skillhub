@@ -1,0 +1,8 @@
+/* Everything the app looks like. The order matters where two rules are equally strong. */
+@import './fonts.css';
+@import './globals.css';
+@import './extra.css';
+@import './shell.css';
+@import './auth.css';
+@import './controls.css';
+@import './lesson.css';

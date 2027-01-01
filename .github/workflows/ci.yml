@@ -1,0 +1,112 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+    server:
+        name: Server
+        runs-on: ubuntu-24.04
+        timeout-minutes: 45
+        defaults:
+            run:
+                working-directory: platform
+        services:
+            postgres:
+                image: postgres:17
+                env:
+                    POSTGRES_USER: skillhub
+                    POSTGRES_PASSWORD: skillhub
+                    POSTGRES_DB: skillhub_test
+                ports:
+                    - 5432:5432
+                options: >-
+                    --health-cmd "pg_isready -U skillhub -d skillhub_test"
+                    --health-interval 5s
+                    --health-timeout 5s
+                    --health-retries 10
+        env:
+            CARGO_TERM_COLOR: always
+            CARGO_INCREMENTAL: 0
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Set up Rust
+              run: |
+                  rustup toolchain install stable --profile minimal --component clippy,rustfmt
+                  rustup default stable
+
+            - name: Check the format
+              run: cargo fmt --check
+
+            - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+              with:
+                  workspaces: platform
+                  cache-on-failure: true
+
+            - name: Lint
+              run: cargo clippy --all-targets --locked -- --deny warnings
+
+            - name: Test
+              run: |
+                  printf 'APP_ENV=testing\nAPP_KEY=base64:%s\nDATABASE_URL=postgres://skillhub:skillhub@127.0.0.1/skillhub_test\n' \
+                      "$(openssl rand -base64 32)" > .env.testing
+                  cargo test --locked
+
+    website:
+        name: Website
+        runs-on: ubuntu-24.04
+        timeout-minutes: 15
+        defaults:
+            run:
+                working-directory: platform
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 24
+                  cache: npm
+                  cache-dependency-path: platform/package-lock.json
+
+            - name: Install dependencies
+              run: npm ci --no-audit --fund=false
+
+            - name: Check types
+              run: npm run types:check
+
+            - name: Check format and lint
+              run: npm run check
+
+            - name: Test
+              run: npm test
+
+            - name: Build
+              run: npm run build
+
+    scripts:
+        name: Scripts
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Check the scripts and the notes of the next release
+              run: |
+                  shellcheck deploy/*.sh
+                  deploy/release-notes.sh

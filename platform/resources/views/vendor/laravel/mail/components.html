@@ -1,0 +1,36 @@
+{#-
+    The parts of an email. Import them with `{% import "laravel::mail.components" as mail %}`.
+
+    Each email renders twice: once as its HTML body, and once as markup that becomes its plain text
+    body. `mail_text` is true in the second render, so a component can give simpler markup there.
+
+    Styles are inline, because some mail apps ignore `<style>` blocks.
+-#}
+
+{#- The one thing to press, as wide as the sheet. `hint` says how long it works. -#}
+{% macro button(label, url, hint=none) -%}
+{%- if mail_text -%}
+<p><a href="{{ url }}">{{ label }}</a></p>
+{%- else -%}
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-top: 24px;">
+<tr>
+<td align="center" style="background-color: #1b1a19; border-radius: 14px;">
+<a href="{{ url }}" target="_blank" rel="noopener" style="display: block; padding: 12px 14px; color: #ffffff; font-size: 16px; font-weight: 700; line-height: 23px; text-decoration: none;">{{ label }}</a>
+</td>
+</tr>
+</table>
+{%- endif -%}
+{%- if hint %}{{ expiry(hint) }}{% endif -%}
+{%- endmacro %}
+
+{% macro expiry(text) -%}
+<p style="margin: 12px 0 0; color: #65635e; font-size: 13px; line-height: 19px; text-align: center;">{{ text }}</p>
+{%- endmacro %}
+
+{% macro header(name, url, banner) -%}
+{%- if mail_text -%}
+<td><p><a href="{{ url }}">{{ name }}</a></p></td>
+{%- else -%}
+<td><a href="{{ url }}" style="color: #1b1a19; text-decoration: none;"><img src="{{ banner }}" width="600" alt="{{ name }}" style="display: block; width: 100%; max-width: 600px; height: auto; border: 0; color: #1b1a19; font-size: 23px; font-weight: 700; line-height: 80px; text-align: center;"></a></td>
+{%- endif -%}
+{%- endmacro %}

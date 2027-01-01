@@ -1,0 +1,22 @@
+[Unit]
+Description=SkillHub, queue
+After=network-online.target postgresql.service skill-hub.service
+Wants=network-online.target
+PartOf=skill-hub.service
+
+[Service]
+User=skill-hub
+Group=skill-hub
+WorkingDirectory=/opt/skill-hub
+ExecStart=/opt/skill-hub/skill-hub queue:work --queue=mail,default --concurrency=4 --sleep=1
+Restart=always
+RestartSec=2
+TimeoutStopSec=60
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/skill-hub/storage
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+[Unit]
+Description=SkillHub
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=skill-hub
+Group=skill-hub
+WorkingDirectory=/opt/skill-hub
+ExecStart=/opt/skill-hub/skill-hub
+Restart=always
+RestartSec=2
+TimeoutStopSec=40
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/skill-hub/storage
+
+[Install]
+WantedBy=multi-user.target

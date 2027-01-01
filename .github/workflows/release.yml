@@ -1,0 +1,159 @@
+name: Release
+
+# Each version in platform/Cargo.toml is released once, after CI has passed for it on main. The tag is made last, so it
+# only exists for a release that was installed and upgraded on a real machine first.
+#
+# The jobs pass their files on through the cache. Artifacts count towards a small storage that all private repositories
+# share, and once it is used up, nothing can be released until the next month.
+on:
+    workflow_run:
+        workflows: [CI]
+        types: [completed]
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: release
+
+env:
+    COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+jobs:
+    version:
+        name: Version
+        if: >-
+            (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+            (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        outputs:
+            number: ${{ steps.version.outputs.number }}
+            is-new: ${{ steps.version.outputs.is-new }}
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: ${{ env.COMMIT }}
+
+            - name: See whether this version is out already
+              id: version
+              run: |
+                  number=$(deploy/version.sh)
+                  is_new=true
+                  if git ls-remote --exit-code origin "refs/tags/v$number"; then is_new=false; fi
+                  echo "number=$number" >> "$GITHUB_OUTPUT"
+                  echo "is-new=$is_new" >> "$GITHUB_OUTPUT"
+
+    server:
+        name: Build the server
+        needs: version
+        if: needs.version.outputs.is-new == 'true'
+        # The binary needs at least the glibc it was built with, so do not move to a newer runner than the servers.
+        runs-on: ubuntu-24.04
+        timeout-minutes: 45
+        defaults:
+            run:
+                working-directory: platform
+        env:
+            CARGO_TERM_COLOR: always
+            CARGO_INCREMENTAL: 0
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: ${{ env.COMMIT }}
+                  persist-credentials: false
+
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 24
+
+            - name: Set up Rust
+              run: |
+                  rustup toolchain install stable --profile minimal
+                  rustup default stable
+
+            - name: Build the website
+              run: |
+                  npm ci --no-audit --fund=false
+                  npm run build
+
+            - name: Build the server
+              run: cargo build --release --locked
+
+            - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+              with:
+                  key: server-${{ github.run_id }}
+                  path: |
+                      platform/target/release/skill-hub
+                      platform/public/build
+
+    install:
+        name: Pack, install, and upgrade
+        needs: [version, server]
+        runs-on: ubuntu-24.04
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: ${{ env.COMMIT }}
+                  persist-credentials: false
+
+            - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+              with:
+                  key: server-${{ github.run_id }}
+                  path: |
+                      platform/target/release/skill-hub
+                      platform/public/build
+                  fail-on-cache-miss: true
+
+            - name: Pack
+              run: deploy/package.sh
+
+            - name: Install it, and upgrade it
+              run: |
+                  mkdir "$RUNNER_TEMP/unpacked"
+                  tar -C "$RUNNER_TEMP/unpacked" -xzf dist/*.tar.gz
+                  sudo deploy/try.sh "$RUNNER_TEMP"/unpacked/*/
+
+            - name: Show the logs
+              if: failure()
+              run: sudo journalctl --no-pager -n 300 -u 'skill-hub*'
+
+            - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+              with:
+                  key: release-${{ github.run_id }}
+                  path: dist/*.tar.gz
+
+    publish:
+        name: Publish
+        needs: [version, install]
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        permissions:
+            contents: write
+        env:
+            GH_TOKEN: ${{ github.token }}
+            NUMBER: ${{ needs.version.outputs.number }}
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: ${{ env.COMMIT }}
+                  persist-credentials: false
+
+            - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+              with:
+                  key: release-${{ github.run_id }}
+                  path: dist/*.tar.gz
+                  fail-on-cache-miss: true
+
+            - name: Create the release
+              run: |
+                  (cd dist && sha256sum -- *.tar.gz > SHA256SUMS)
+                  deploy/release-notes.sh > notes.md
+
+                  flags=()
+                  if [[ "$NUMBER" == *-* ]]; then flags+=(--prerelease); fi
+                  gh release create "v$NUMBER" dist/*.tar.gz dist/SHA256SUMS --target "$COMMIT" --title "SkillHub $NUMBER" \
+                      --notes-file notes.md "${flags[@]}"

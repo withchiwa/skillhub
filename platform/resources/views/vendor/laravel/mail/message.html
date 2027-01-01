@@ -1,0 +1,23 @@
+{#-
+    Extend this view to write an email: a `heading`, one sentence as `intro`, which mail apps also show in
+    the list of emails, the body in `content`, and what else to know in `note`.
+-#}
+{% extends "laravel::mail.layout" %}
+{% import "laravel::mail.components" as mail %}
+
+{% block header %}{{ mail.header(app_name, app_url, banner) }}{% endblock %}
+
+{% block preview %}{{ self.intro() }}{% endblock %}
+
+{% block content %}
+<h1 style="margin: 0 0 12px; color: #1b1a19; font-size: 27px; font-weight: 700; line-height: 33px; letter-spacing: -0.8px;">{% block heading %}{% endblock %}</h1>
+<p style="margin: 0; color: #3f3c37;">{% block intro %}{% endblock %}</p>
+{% block body %}{% endblock %}
+{% endblock %}
+
+{% block footer %}
+{% set notice %}{% block note %}{% endblock %}{% endset %}
+{% if notice | trim %}
+<p style="margin: 26px 0 0; padding-top: 18px; border-top: 1px solid #e4e1d9; color: #65635e; font-size: 13px; line-height: 20px;">{{ notice }}</p>
+{% endif %}
+{% endblock %}

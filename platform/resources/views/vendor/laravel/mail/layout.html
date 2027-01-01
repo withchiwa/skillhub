@@ -1,0 +1,39 @@
+{#-
+    The sheet that every email is printed on: a banner, a heading, one sentence, the thing to do, and a
+    note in small print.
+-#}
+<!DOCTYPE html>
+<html lang="{{ mail_locale() }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<title>{{ app_name }}</title>
+{% block head %}{% endblock %}
+</head>
+<body style="margin: 0; padding: 0; background-color: #f4f3ee;">
+{%- if not mail_text %}
+<div aria-hidden="true" style="display: none; max-height: 0; overflow: hidden; opacity: 0;">{% block preview %}{% endblock %}</div>
+{%- endif %}
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background-color: #f4f3ee;">
+<tr>
+<td align="center" style="padding: 20px 0 36px;">
+<table width="600" cellpadding="0" cellspacing="0" role="presentation" style="width: 100%; max-width: 600px; background-color: #ffffff; font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; color: #1b1a19; text-align: left;">
+<tr>
+{% block header %}{% endblock %}
+</tr>
+<tr>
+<td style="padding: 26px 6% 34px; font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 16px; line-height: 25px; color: #1b1a19; overflow-wrap: anywhere;">
+{% block content %}{% endblock %}
+{% block footer %}{% endblock %}
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>

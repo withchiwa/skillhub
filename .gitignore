@@ -1,0 +1,13 @@
+# The application has its own list in platform/.gitignore.
+/dist/
+/.cache/
+*.log
+*.pid
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# The configuration of the version before Laravel. It holds passwords.
+/config.yml
+/config.yml.lock

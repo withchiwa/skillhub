@@ -1,0 +1,16 @@
+# Managed by the SkillHub private development setup.
+[Unit]
+Description=SkillHub development with hot reload
+After=network-online.target postgresql.service wg-quick@skillhub-dev.service
+
+[Service]
+WorkingDirectory=/root/skill-hub/platform
+Environment=HOME=/root PATH=/root/.nvm/versions/node/v26.14.0/bin:/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=DEV_DOMAIN=dev.skillhub.id
+ExecStart=/root/.nvm/versions/node/v26.14.0/bin/npm run dev
+Restart=on-failure
+RestartSec=4
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

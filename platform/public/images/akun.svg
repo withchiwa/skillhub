@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Desk objects for the account screens. All scenes share the same baseline. -->
+  <defs>
+    <path id="shine" d="M0-13Q2-2 11 0Q2 2 0 13Q-2 2-11 0Q-2-2 0-13Z"/>
+    <path id="heart" d="M0 18C-4 14-24 2-19-10Q-12-23 0-10Q11-24 19-11C26 0 6 13 0 18Z"/>
+    <g id="books">
+      <path fill="#b4a5fa" d="M20 130H115L118 154H20Q11 154 11 142T20 130Z"/>
+      <path fill="#fffdf5" d="M46 134H119V150H46Q41 142 46 134Z"/>
+      <path d="M47 142H94M22 132V152M29 132V152" stroke-width="1.6"/>
+      <path fill="#ff8056" d="M36 108H127Q137 108 137 119T127 130H36Z"/>
+      <path fill="#fffdf5" d="M34 112H110Q115 119 110 126H34Q39 119 34 112Z"/>
+      <path d="M36 119H67M123 110V128" stroke-width="1.6"/>
+      <path d="m76 119 12-1v18l-6-4-6 5Z" fill="#ffdb60" stroke-width="2"/>
+      <g transform="rotate(-9 66 96)">
+        <rect x="15" y="84" width="104" height="19" rx="6" fill="#88d6b4"/>
+        <path d="M26 84V103M32 84V103M93 94H107" stroke-width="2"/>
+        <rect x="32" y="72" width="76" height="11" rx="2" fill="#ffdb60" stroke-width="2.3"/>
+        <path d="m32 72-14 5.5 14 5.5ZM93 72V83" fill="#fffdf5" stroke-width="2"/>
+        <path d="M99 72H108V83H99Z" fill="#fe9983" stroke-width="2"/>
+      </g>
+    </g>
+    <g id="mug">
+      <path fill="#fffdf5" d="M378 107C421 86 418 148 382 144L380 135C400 137 405 103 380 117Z"/>
+      <path fill="#fffdf5" d="M316 101H385Q395 154 364 154H337Q312 154 316 101Z"/>
+      <use href="#heart" transform="translate(351 128) scale(.57)" fill="#ff774b" stroke="none"/>
+      <path d="M344 87C356 74 332 73 344 57M360 87C374 72 346 64 363 47" stroke-width="2.4"/>
+    </g>
+    <g id="pencil">
+      <rect x="-7" y="-72" width="14" height="82" rx="3" fill="#ff9b77"/>
+      <path fill="#ffdb60" d="M-7-56H7V9H-7Z"/>
+      <path d="M-7-61H7V-55H-7Z" fill="#b9d9ff" stroke-width="2"/>
+      <path d="M0-55V-9" stroke-width="1.8"/>
+    </g>
+    <g id="holder">
+      <use href="#pencil" transform="translate(351 119) rotate(-23)"/>
+      <path fill="#ff9368" d="m350 104 10-69 26 4-13 74Z"/>
+      <path d="m359 45 14 2m-16 8 9 1m-11 9 14 2m-16 8 9 1m-11 9 14 2" stroke-width="2"/>
+      <use href="#pencil" transform="translate(363 124) rotate(25)"/>
+      <path fill="#b0e8cf" d="M321 92H391L383 150Q382 154 378 154H335Q330 154 329 149Z"/>
+      <path d="M324 102H388" stroke-width="2"/>
+      <use href="#shine" transform="translate(356 127)" fill="#fffdf5" stroke-width="2"/>
+    </g>
+    <g id="letter">
+      <rect x="0" y="0" width="112" height="75" rx="8" fill="#fffdf5"/>
+      <path fill="#fff1bc" d="M3 70 54 26Q56 24 58 26L109 70Q106 75 101 75H9Q4 74 3 70Z"/>
+      <path fill="#fffdf5" d="M1 7Q2 0 9 0H103Q111 0 111 7L59 47Q56 49 53 47Z"/>
+      <use href="#heart" transform="translate(56 43) scale(.69)" fill="#ff774b"/>
+    </g>
+    <g id="lock">
+      <path stroke-width="17" d="M-20 3V-22C-20-52 20-52 20-22V3"/>
+      <path stroke-width="11" stroke="#fffdf5" d="M-20 3V-22C-20-52 20-52 20-22V3"/>
+      <rect x="-37" y="-7" width="74" height="59" rx="12" fill="#ffdb60"/>
+      <path d="M-4 25A9 9 0 1 1 4 25L6 37H-6Z" stroke="none" fill="#1b1a19"/>
+      <path d="M-29 10Q-29 1-21 1H-11" stroke="#fffdf5"/>
+    </g>
+    <g id="key" fill="#ffdb60">
+      <path fill-rule="evenodd" d="M0 13A27 27 0 1 1 0-10H67V14H55V6H45V16H33V6H0ZM-42 1A8 8 0 1 0-26 1A8 8 0 1 0-42 1Z"/>
+      <path d="M4-2H61" stroke="#fffdf5" stroke-width="2"/>
+    </g>
+    <g id="plane">
+      <path d="M-38-15 39-30 8 30-6 6-24 14-23-2Z" fill="#fffdf5"/>
+      <path d="M-23-2 39-30-11 4-24 14Z" fill="#ffbb73"/>
+      <path fill="#ff774b" d="M-11 4 39-30 8 30Z"/>
+      <path stroke="#fffdf5" stroke-width="2" d="M0 3 23-16"/>
+    </g>
+    <g id="sprinkles" stroke-width="2.6">
+      <use href="#shine" x="101" y="32" fill="#fffdf5"/>
+      <use href="#shine" x="329" y="53" fill="#ffdb60"/>
+      <path d="m65 48-7-12m17 9-2-16M316 29l6-13m3 19 10-9"/>
+    </g>
+  </defs>
+
+  <g id="login" stroke="#1b1a19" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none">
+    <use href="#books" transform="translate(-3 24.6) scale(.84)"/>
+    <use href="#mug" transform="translate(36 14) scale(.91)"/>
+    <use href="#sprinkles"/>
+    <use href="#shine" transform="translate(34 45) scale(.72)" fill="#fffdf5"/>
+    <use href="#heart" transform="translate(389 34) rotate(13) scale(.65)" fill="#ff774b"/>
+  </g>
+  <g id="register" stroke="#1b1a19" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none">
+    <use href="#holder" transform="translate(43 15.4) scale(.9)"/>
+    <g transform="translate(-5 10.8) scale(.93) rotate(-12 70 95)">
+      <rect x="29" y="50" width="85" height="100" rx="10" fill="#1b1a19"/>
+      <rect x="24" y="47" width="85" height="100" rx="9" fill="#ffdb60"/>
+      <rect x="42" y="64" width="56" height="40" rx="6" fill="#fffdf5" stroke-width="2.3"/>
+      <path d="M41 117H91M41 127H72M18 62H31M18 80H31M18 98H31M18 116H31M18 134H31"/>
+      <use href="#heart" transform="translate(70 84) scale(.7)" fill="#ff774b" stroke="none"/>
+    </g>
+    <use href="#sprinkles"/>
+  </g>
+  <g id="keyring" stroke="#1b1a19" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none">
+    <path d="M1 132C55 135 61 87 36 88C19 88 30 119 65 98L85 81" stroke-width="2.2" stroke-dasharray="5 7"/>
+    <use href="#key" transform="translate(63 73) rotate(-36) scale(.9)"/>
+    <use href="#lock" transform="translate(363 108.24) scale(.88)"/>
+    <use href="#shine" x="320" y="37" fill="#fffdf5"/><path d="m32 50-9-9m19 4-2-13" stroke-width="2.4"/>
+    <use href="#shine" x="88" y="128" fill="#fffdf5"/>
+    <path d="M393 78 404 69M397 88 411 85" stroke-width="2.4"/>
+  </g>
+  <g id="mail" stroke="#1b1a19" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none">
+    <use href="#letter" transform="translate(9 88) rotate(-12) scale(.8)"/>
+    <path d="M315 143C378 160 407 116 377 108C353 102 339 151 394 126Q418 114 395 71" stroke-width="2.3" stroke-dasharray="5 7"/>
+    <use href="#plane" transform="translate(366 60) rotate(-10)"/>
+    <use href="#shine" x="321" y="25" fill="#fffdf5"/>
+    <use href="#shine" x="52" y="29" fill="#ffdb60"/>
+    <path d="m89 44-3-12m12 17 5-12m226 70 12-7m-9 16 15-2" stroke-width="2.5"/>
+  </g>
+  <g id="done" stroke="#1b1a19" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none">
+    <use href="#books" transform="translate(-3 24.6) scale(.84)"/>
+    <circle cx="363" cy="102" r="42" fill="#fffdf5"/>
+    <circle cx="363" cy="102" r="34" fill="#8ee0b5"/>
+    <path stroke-width="7" d="m347 102 11 11 21-24"/>
+    <use href="#sprinkles"/>
+    <use href="#heart" transform="translate(373 27) rotate(16) scale(.78)" fill="#ff774b"/>
+  </g>
+  <g id="notice" stroke="#1b1a19" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none">
+    <use href="#mug" transform="translate(36 14) scale(.91)"/>
+    <g transform="translate(63 106) rotate(-12) scale(.9)">
+      <path d="M-19 31-29 44M19 31 29 44M-19-24-29-37M19-24 29-37" stroke-width="7"/>
+      <path fill="#ffdb60" d="M-47-29Q-42-56-17-48ZM47-29Q42-56 17-48Z"/>
+      <circle r="40" fill="#b9d9ff"/>
+      <circle r="32" fill="#fffdf5"/>
+      <path d="M0-21V0L14 9" stroke-width="4"/>
+      <circle r="3" fill="#1b1a19"/>
+    </g>
+    <use href="#sprinkles"/>
+  </g>
+</svg>
